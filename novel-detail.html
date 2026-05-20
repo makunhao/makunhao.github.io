@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小说详情 - 闪烁十三</title>
+    <style>
+        :root {
+            --bg: #fcfaf7; --bg-card: #ffffff; --text: #1e1b2e; --text-muted: #6b6778;
+            --border: #e8e3dc; --accent: #7c3aed; --accent-light: #f5f3ff;
+            --radius: 12px; --radius-sm: 8px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04); --shadow-md: 0 4px 16px rgba(0,0,0,0.08); --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+            --font: "PingFang SC","Microsoft YaHei","Helvetica Neue",-apple-system,BlinkMacSystemFont,sans-serif;
+        }
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        body{
+            background:var(--bg);
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28'%3E%3Cline x1='0' y1='8' x2='120' y2='8' stroke='%237c3aed' stroke-width='.6' opacity='.06'/%3E%3Cline x1='0' y1='18' x2='120' y2='18' stroke='%237c3aed' stroke-width='.6' opacity='.05'/%3E%3C/svg%3E"),radial-gradient(circle at 50% 0%,rgba(124,58,237,0.04) 0%,transparent 50%),radial-gradient(circle at 20% 80%,rgba(124,58,237,0.02) 0%,transparent 40%);
+            color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.6;min-height:100vh;
+        }
+        a{color:inherit;text-decoration:none}
+        .top-bar{height:3px;background:linear-gradient(90deg,#7c3aed,#a78bfa,#c4b5fd)}
+        nav{max-width:1120px;margin:0 auto;padding:24px 28px 0;display:flex;align-items:center;justify-content:space-between}
+        .brand{font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px}
+        .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(124,58,237,0.5)}
+        .nav-links{display:flex;gap:4px;background:var(--bg-card);border:1px solid var(--border);border-radius:100px;padding:4px;box-shadow:var(--shadow-sm)}
+        .nav-links a{padding:7px 18px;border-radius:100px;font-size:14px;font-weight:500;color:var(--text-muted);transition:all .2s ease}
+        .nav-links a:hover{color:var(--text)}
+        .nav-links a.on{color:#fff;background:var(--accent);box-shadow:0 2px 8px rgba(124,58,237,0.3)}
+
+        .main{max-width:1120px;margin:0 auto;padding:28px 28px 80px}
+        .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted);margin-bottom:24px;transition:color .15s}
+        .back-link:hover{color:var(--accent)}
+
+        /* 双栏布局 */
+        .detail-layout{display:flex;gap:28px;align-items:flex-start}
+        .detail-main{flex:1;min-width:0}
+
+        /* 主卡片 */
+        .detail-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:28px}
+        .detail-card .accent-bar{height:5px}
+        .detail-body{padding:36px}
+        .detail-body .badge{display:inline-block;padding:5px 16px;border-radius:100px;font-size:12px;font-weight:600;background:#f5f3ff;color:var(--accent);margin-bottom:14px;letter-spacing:0.5px}
+        .detail-body h1{font-size:32px;font-weight:800;letter-spacing:-1px;margin-bottom:6px;line-height:1.2}
+        .detail-body .author{font-size:15px;color:var(--accent);font-weight:600;margin-bottom:8px}
+        .detail-body .meta-row{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px;font-size:13px;color:var(--text-muted)}
+        .detail-body .meta-row span{display:flex;align-items:center;gap:5px}
+        .detail-body .desc{font-size:16px;color:var(--text-muted);line-height:1.9;margin-bottom:20px;padding:20px;background:#fafaf9;border-radius:var(--radius-sm);border-left:3px solid var(--accent);font-style:italic}
+        .detail-body .full-desc{font-size:14px;color:var(--text-muted);line-height:2;margin-bottom:24px}
+        .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+        .tag{font-size:12px;padding:5px 14px;border-radius:100px;font-weight:600}
+        .tag:nth-child(1){background:#f5f3ff;color:#7c3aed}
+        .tag:nth-child(2){background:#f0fdfa;color:#0f766e}
+        .tag:nth-child(3){background:#fefce8;color:#ca8a04}
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:100px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .25s ease;border:none;text-decoration:none}
+        .btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 16px rgba(124,58,237,0.25)}
+        .btn-primary:hover{background:#6d28d9;transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,58,237,0.35)}
+        .btn-ghost{background:var(--bg-card);color:var(--text);border:1px solid var(--border)}
+        .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+        /* 侧边栏 */
+        .sidebar{flex:0 0 260px;display:flex;flex-direction:column;gap:16px;position:sticky;top:24px}
+        .side-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
+        .side-card h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+        .side-card .stat-row{display:flex;justify-content:space-between;padding:7px 0;font-size:13px}
+        .side-card .stat-row .lbl{color:var(--text-muted)}
+        .side-card .stat-row .val{font-weight:600}
+        .rating-stars{display:flex;gap:3px;margin:4px 0 12px}
+        .rating-stars .star{width:18px;height:18px;border-radius:3px;background:#e8e3dc}
+        .rating-stars .star.on{background:#f59e0b}
+
+        .side-card .rec-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5f4;font-size:13px;transition:color .15s}
+        .side-card .rec-item:last-child{border-bottom:none}
+        .side-card .rec-item:hover{color:var(--accent)}
+        .side-card .rec-item .dot-color{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px}
+        .side-card .rec-item .rec-info{flex:1}
+        .side-card .rec-item .rec-title{font-weight:600;line-height:1.4}
+        .side-card .rec-item .rec-sub{font-size:11px;color:var(--text-muted);margin-top:2px}
+
+        /* 底部推荐 */
+        .section-title{font-size:18px;font-weight:700;margin:0 0 16px;letter-spacing:-0.5px}
+        .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+        .related-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:all .3s ease;box-shadow:var(--shadow-sm)}
+        .related-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#c4b5fd}
+        .related-card h4{font-size:15px;font-weight:700;margin-bottom:4px}
+        .related-card .auth{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:8px}
+        .related-card .d{font-size:12px;color:var(--text-muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+        @media(max-width:900px){
+            .detail-layout{flex-direction:column}
+            .sidebar{flex:0 0 auto;position:static;flex-direction:row;flex-wrap:wrap;gap:12px}
+            .side-card{flex:1 1 200px}
+            .related-grid{grid-template-columns:repeat(2,1fr)}
+        }
+        @media(max-width:768px){
+            nav{padding:16px 16px 0;flex-direction:column;gap:14px}
+            .nav-links a{padding:6px 14px;font-size:13px}
+            .main{padding:24px 16px 60px}
+            .detail-body{padding:24px 20px}
+            .detail-body h1{font-size:24px}
+            .sidebar{flex-direction:column}
+            .side-card{flex:0 0 auto}
+        }
+        @media(max-width:480px){
+            .nav-links a{padding:5px 10px;font-size:12px}
+            .related-grid{grid-template-columns:1fr}
+        }
+    </style>
+</head>
+<body>
+<div class="top-bar"></div>
+<nav>
+    <a href="index.html" class="brand"><span class="dot"></span>闪烁十三</a>
+    <div class="nav-links">
+        <a href="index.html">视频</a>
+        <a href="gal.html">旮旯game</a>
+        <a href="xiaoshuo.html" class="on">小说</a>
+        <a href="jilao.html">喵喵屋</a>
+        <a href="ctf.html">CTF</a>
+    </div>
+</nav>
+
+<div class="main">
+    <a href="xiaoshuo.html" class="back-link">← 返回小说列表</a>
+    <div class="detail-layout">
+        <!-- 左侧主内容 -->
+        <div class="detail-main">
+            <div class="detail-card">
+                <div class="accent-bar" id="accentBar"></div>
+                <div class="detail-body">
+                    <span class="badge" id="detailBadge">推荐阅读</span>
+                    <h1 id="detailTitle"></h1>
+                    <p class="author" id="detailAuthor"></p>
+                    <div class="meta-row" id="metaRow"></div>
+                    <p class="desc" id="detailDesc"></p>
+                    <div class="full-desc" id="detailFull"></div>
+                    <div class="tag-row" id="tagRow"></div>
+                    <a href="xiaoshuo.html" class="btn btn-ghost">← 返回小说列表</a>
+                </div>
+            </div>
+
+            <!-- 相关推荐 -->
+            <div class="section-title">你可能也喜欢</div>
+            <div class="related-grid" id="relatedGrid"></div>
+        </div>
+
+        <!-- 右侧边栏 -->
+        <div class="sidebar">
+            <div class="side-card">
+                <h4>📊 书籍信息</h4>
+                <div class="stat-row"><span class="lbl">作者</span><span class="val" id="sideAuthor"></span></div>
+                <div class="stat-row"><span class="lbl">类型</span><span class="val" id="sideType"></span></div>
+                <div class="stat-row"><span class="lbl">状态</span><span class="val" style="color:#059669">已完结</span></div>
+                <div style="margin-top:10px">
+                    <p style="font-size:11px;color:var(--text-muted);margin-bottom:6px">个人评分</p>
+                    <div class="rating-stars" id="ratingStars"></div>
+                </div>
+            </div>
+
+            <div class="side-card">
+                <h4>📚 同作者推荐</h4>
+                <div id="sameAuthor"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function(){
+    var barColors=[
+        'linear-gradient(90deg, #7c3aed, #a78bfa)',
+        'linear-gradient(90deg, #0891b2, #22d3ee)',
+        'linear-gradient(90deg, #d946ef, #f0abfc)',
+        'linear-gradient(90deg, #f59e0b, #fde68a)',
+        'linear-gradient(90deg, #10b981, #6ee7b7)',
+        'linear-gradient(90deg, #ef4444, #fca5a5)'
+    ];
+
+    var novels={
+        luanshishu:{
+            title:"乱世书",author:"姬叉",type:"武侠",
+            desc:"仗剑江湖载酒行，楚腰纤细掌中轻。乱世书中翻一页，江湖夜雨数十年。蓦然回首，已劈碎了人间。",
+            full:"姬叉是阅文集团白金作家，武侠题材扛鼎之人。《乱世书》以架空江湖为背景，主角从一介书生成长为搅动天下的风云人物。文笔老练，人物刻画入木三分，江湖群像立体生动。庙堂之高，江湖之远，侠之大者，为国为民——这本书将传统武侠的侠骨柔情展现得淋漓尽致。如果你喜欢金庸式的宏大叙事和细腻人物，这本书绝对不容错过。",
+            tags:["武侠","白金作家","江湖"],rating:5,idx:0,
+            sameAuthor:{name:"问道红尘",desc:"姬叉都市修仙题材转型之作"}
+        },
+        rishizhiying:{
+            title:"日食之影",author:"乱",type:"都市",
+            desc:"我想把每件影响我未来人生的事情都处理得足够完美，这样十年后的我就不会有那么多遗憾了。你们说是吧？",
+            full:"多女主都市题材的精品之作。主角重生回到过去，凭借前世记忆在各行各业大展拳脚。剧情节奏紧凑，商战与情感线交织，各女主形象鲜明不脸谱化。作者「乱」对都市生活的细腻描写让读者有很强的代入感，从校园到商场，从日常温馨到商界博弈，层层递进。",
+            tags:["多女主","都市","重生"],rating:4,idx:1,
+            sameAuthor:{name:"重生之都市修仙",desc:"同为重生流代表作"}
+        },
+        xianzi:{
+            title:"仙子，请听我解释",author:"弥天大厦",type:"仙侠",
+            desc:"一觉醒来，许元看到了深山的雨夜破庙，看到了诡异的断臂石佛，以及，那位篝火旁面掩薄纱的黑衣女子。",
+            full:"仙侠题材中少见的腹黑流佳作。主角许元穿入仙侠世界，开局就被卷入宗门大劫。作者擅长埋设伏笔和反转，剧情环环相扣。主角智商在线，不是无脑爽文，每场博弈都经过精心设计。各方势力明争暗斗，主角在夹缝中步步为营，让读者大呼过瘾。",
+            tags:["腹黑","仙侠","穿越"],rating:5,idx:2,
+            sameAuthor:{name:"大奉打更人",desc:"同类型仙侠探案风"}
+        },
+        bupingjing:{
+            title:"不平静的日常",author:"惰天使",type:"综漫",
+            desc:"人生如一场虚空大梦，韶华皓首，不过转瞬，唯有此刻实真。我叫白影，苍白的白，幻影的影，间歇性癔病，高中生，爱の战士，很帅，是主角。",
+            full:"综漫题材的代表作之一。主角白影穿梭于各个动漫世界，在不同次元间经历冒险与成长。文风轻松幽默但不失深度，对各个动漫世界的还原度非常高。从日常搞笑到生死决战，节奏把控精准，每个世界都让人沉浸其中。推荐给喜欢二次元和综漫题材的读者。",
+            tags:["综漫","不太正常","次元穿梭"],rating:4,idx:3,
+            sameAuthor:{name:"日常系的异能战斗",desc:"同为综漫搞笑风"}
+        },
+        dongjingshengshi:{
+            title:"东京声士",author:"匿友小尘",type:"日轻",
+            desc:"我是一位社畜，拥有正常的人生观，价值观，恋爱观。世界观在我灵魂穿越后便已经破碎……不错，我成了一名声优。",
+            full:"日轻风格的青春小说。主角穿越日本成为声优，描绘了声优行业的台前幕后。作者对日本声优业界了解深入，从录音棚的紧张氛围到声优学校的日常训练，再到漫展活动台前幕后，作品兼具科普性和趣味性。青春感十足，读起来轻松愉快，仿佛在看一部优秀的日常番。",
+            tags:["青春","日轻","声优"],rating:4,idx:4,
+            sameAuthor:{name:"我的声优生涯",desc:"作者声优系列前作"}
+        },
+        jueqiusheng:{
+            title:"我在绝地求生捡碎片",author:"清酒半壶",type:"游戏",
+            desc:"江司明突然发现，自己玩的绝地求生跟别人的不一样。靠着在游戏里不断捡碎片，江司明完成了人生逆袭，发家致富。",
+            full:"游戏异界题材的……怎么说呢，设定其实挺有意思的——在吃鸡游戏里捡碎片获得各种能力。靠着金手指逆袭的套路文，剧情逻辑和文笔确实不敢恭维。适合打发时间，不适合认真品读。当作无脑爽文看还是可以的，但别期待太多。",
+            tags:["狗屎一坨","大粪之作","游戏"],rating:2,idx:5,
+            sameAuthor:{name:"超神制卡师",desc:"游戏异能类推荐"}
+        }
+    };
+
+    var hash=window.location.hash.replace('#','');
+    var data=novels[hash]||novels.luanshishu;
+
+    // 主卡片
+    document.getElementById('detailTitle').textContent=data.title;
+    document.getElementById('detailAuthor').textContent=data.author;
+    document.getElementById('detailDesc').textContent=data.desc;
+    document.getElementById('detailFull').textContent=data.full;
+    document.getElementById('accentBar').style.background=barColors[data.idx];
+
+    // 元信息
+    document.getElementById('metaRow').innerHTML='<span>📖 '+data.type+'</span><span>⭐ '+data.rating+'/5 分</span><span>📅 已完结</span>';
+
+    // 标签
+    var tagRow=document.getElementById('tagRow');
+    tagRow.innerHTML=data.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('');
+
+    // 侧边栏
+    document.getElementById('sideAuthor').textContent=data.author;
+    document.getElementById('sideType').textContent=data.type;
+    var stars='';
+    for(var i=0;i<5;i++){stars+='<div class="star'+(i<data.rating?' on':'')+'"></div>';}
+    document.getElementById('ratingStars').innerHTML=stars;
+
+    // 同作者推荐
+    document.getElementById('sameAuthor').innerHTML=
+        '<div class="rec-item"><div class="dot-color" style="background:var(--accent)"></div><div class="rec-info"><div class="rec-title">'+data.sameAuthor.name+'</div><div class="rec-sub">'+data.sameAuthor.desc+'</div></div></div>';
+
+    // 相关推荐 - 排除当前小说
+    var others=[];
+    for(var k in novels){
+        if(k!==hash) others.push(novels[k]);
+    }
+    others=others.slice(0,3);
+    var relHtml='';
+    others.forEach(function(n,i){
+        relHtml+='<a class="related-card" href="novel-detail.html#'+Object.keys(novels).find(function(k){return novels[k]===n;})+'" style="animation:fadeUp .5s ease-out '+(i*0.1)+'s backwards">';
+        relHtml+='<h4>'+n.title+'</h4>';
+        relHtml+='<p class="auth">'+n.author+'</p>';
+        relHtml+='<p class="d">'+n.desc+'</p>';
+        relHtml+='</a>';
+    });
+    document.getElementById('relatedGrid').innerHTML=relHtml;
+})();
+</script>
+</body>
+</html>

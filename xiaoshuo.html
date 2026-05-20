@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小说推荐 - 闪烁十三</title>
+    <style>
+        :root {
+            --bg: #fcfaf7;
+            --bg-card: #ffffff;
+            --text: #1e1b2e;
+            --text-muted: #6b6778;
+            --border: #e8e3dc;
+            --accent: #7c3aed;
+            --accent-light: #f5f3ff;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+            --font: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28'%3E%3Cline x1='0' y1='8' x2='120' y2='8' stroke='%237c3aed' stroke-width='.6' opacity='.06'/%3E%3Cline x1='0' y1='18' x2='120' y2='18' stroke='%237c3aed' stroke-width='.6' opacity='.05'/%3E%3Cline x1='0' y1='28' x2='90' y2='28' stroke='%237c3aed' stroke-width='.4' opacity='.03'/%3E%3C/svg%3E"),
+                              radial-gradient(circle at 50% 0%, rgba(124,58,237,0.04) 0%, transparent 50%),
+                              radial-gradient(circle at 20% 80%, rgba(124,58,237,0.02) 0%, transparent 40%);
+            color: var(--text);
+            font-family: var(--font);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        .top-bar {
+            height: 3px;
+            background: linear-gradient(90deg, #7c3aed, #a78bfa, #c4b5fd);
+        }
+
+        nav {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 24px 28px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px rgba(124,58,237,0.5);
+        }
+
+        .nav-links {
+            display: flex; gap: 4px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 100px; padding: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-links a {
+            padding: 7px 18px; border-radius: 100px;
+            font-size: 14px; font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover { color: var(--text); }
+
+        .nav-links a.on {
+            color: #fff; background: var(--accent);
+            box-shadow: 0 2px 8px rgba(124,58,237,0.3);
+        }
+
+        /* 页面头部 */
+        .page-header {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 32px 28px 28px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--text) 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header .subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* 统计条 */
+        .stats {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 28px 24px;
+            display: flex;
+            gap: 24px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .stat-item .num {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        /* 书籍网格 */
+        .grid {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 28px 80px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: #c4b5fd;
+        }
+
+        .card .accent-bar {
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), #a78bfa);
+        }
+
+        .card:nth-child(2) .accent-bar { background: linear-gradient(90deg, #0891b2, #22d3ee); }
+        .card:nth-child(3) .accent-bar { background: linear-gradient(90deg, #d946ef, #f0abfc); }
+        .card:nth-child(4) .accent-bar { background: linear-gradient(90deg, #f59e0b, #fde68a); }
+        .card:nth-child(5) .accent-bar { background: linear-gradient(90deg, #10b981, #6ee7b7); }
+        .card:nth-child(6) .accent-bar { background: linear-gradient(90deg, #ef4444, #fca5a5); }
+
+        .card-body {
+            padding: 22px 22px 24px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .card .author {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card .desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 5px 14px;
+            border-radius: 100px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .tag:nth-child(1) {
+            background: #f5f3ff;
+            color: #7c3aed;
+        }
+
+        .tag:nth-child(2) {
+            background: #f0fdfa;
+            color: #0f766e;
+        }
+
+        .card:hover .tag {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            animation: fadeUp 0.5s ease-out backwards;
+        }
+        .card:nth-child(1) { animation-delay: 0.05s; }
+        .card:nth-child(2) { animation-delay: 0.15s; }
+        .card:nth-child(3) { animation-delay: 0.25s; }
+        .card:nth-child(4) { animation-delay: 0.35s; }
+        .card:nth-child(5) { animation-delay: 0.45s; }
+        .card:nth-child(6) { animation-delay: 0.55s; }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 0 16px 60px; }
+            .page-header { padding: 24px 16px 20px; }
+            .page-header h1 { font-size: 24px; }
+            .stats { padding: 0 16px 20px; gap: 16px; flex-wrap: wrap; }
+            nav { padding: 16px 16px 0; flex-direction: column; gap: 14px; }
+            .nav-links a { padding: 6px 14px; font-size: 13px; }
+            .card-body { padding: 18px; }
+        }
+
+        @media (max-width: 480px) {
+            .grid { grid-template-columns: 1fr; padding: 0 10px 40px; }
+            .nav-links a { padding: 5px 10px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<nav>
+    <a href="index.html" class="brand">
+        <span class="dot"></span>闪烁十三
+    </a>
+    <div class="nav-links">
+        <a href="index.html">视频</a>
+        <a href="gal.html">旮旯game</a>
+        <a href="xiaoshuo.html" class="on">小说</a>
+        <a href="jilao.html">喵喵屋</a>
+        <a href="ctf.html">CTF</a>
+    </div>
+</nav>
+
+<div class="page-header">
+    <h1>小说推荐</h1>
+    <p class="subtitle">精选口碑佳作，每本都是心头好</p>
+</div>
+
+<div class="stats">
+    <div class="stat-item"><span class="num">6</span> 本推荐</div>
+    <div class="stat-item">🏷 武侠 · 仙侠 · 都市 · 综漫 · 日轻</div>
+</div>
+
+<div class="grid">
+    <a class="card" href="novel-detail.html#luanshishu">
+        <div class="accent-bar"></div>
+        <div class="card-body">
+            <h3>乱世书</h3>
+            <p class="author">姬叉</p>
+            <p class="desc">仗剑江湖载酒行，楚腰纤细掌中轻。乱世书中翻一页，江湖夜雨数十年。蓦然回首，已劈碎了人间。</p>
+            <div class="tags">
+                <span class="tag">武侠</span>
+                <span class="tag">白金作家</span>
+            </div>
+        </div>
+    </a>
+
+    <a class="card" href="novel-detail.html#rishizhiying">
+        <div class="accent-bar"></div>
+        <div class="card-body">
+            <h3>日食之影</h3>
+            <p class="author">乱</p>
+            <p class="desc">我想把每件影响我未来人生的事情都处理得足够完美，这样十年后的我就不会有那么多遗憾了。你们说是吧？</p>
+            <div class="tags">
+                <span class="tag">多女主</span>
+                <span class="tag">都市</span>
+            </div>
+        </div>
+    </a>
+
+    <a class="card" href="novel-detail.html#xianzi">
+        <div class="accent-bar"></div>
+        <div class="card-body">
+            <h3>仙子，请听我解释</h3>
+            <p class="author">弥天大厦</p>
+            <p class="desc">一觉醒来，许元看到了深山的雨夜破庙，看到了诡异的断臂石佛，以及，那位篝火旁面掩薄纱的黑衣女子。</p>
+            <div class="tags">
+                <span class="tag">腹黑</span>
+                <span class="tag">仙侠</span>
+            </div>
+        </div>
+    </a>
+
+    <a class="card" href="novel-detail.html#bupingjing">
+        <div class="accent-bar"></div>
+        <div class="card-body">
+            <h3>不平静的日常</h3>
+            <p class="author">惰天使</p>
+            <p class="desc">"人生如一场虚空大梦，韶华皓首，不过转瞬，唯有此刻实真。""我叫白影，苍白的白，幻影的影，间歇性癔病，高中生，爱の战士，很帅，是主角。"</p>
+            <div class="tags">
+                <span class="tag">综漫</span>
+                <span class="tag">不太正常</span>
+            </div>
+        </div>
+    </a>
+
+    <a class="card" href="novel-detail.html#dongjingshengshi">
+        <div class="accent-bar"></div>
+        <div class="card-body">
+            <h3>东京声士</h3>
+            <p class="author">匿友小尘</p>
+            <p class="desc">我是一位社畜，拥有正常的人生观，价值观，恋爱观。世界观在我灵魂穿越后便已经破碎，机缘巧合、顺水推舟、意想不到、逆来顺受的站在离二次元最近的岗位上……不错，我成了一名声优。</p>
+            <div class="tags">
+                <span class="tag">青春</span>
+                <span class="tag">日轻</span>
+            </div>
+        </div>
+    </a>
+
+    <a class="card" href="novel-detail.html#jueqiusheng">
+        <div class="accent-bar"></div>
+        <div class="card-body">
+            <h3>我在绝地求生捡碎片</h3>
+            <p class="author">清酒半壶</p>
+            <p class="desc">江司明突然发现，自己玩的绝地求生跟别人的不一样。靠着在游戏里不断捡碎片，江司明完成了人生逆袭，发家致富。</p>
+            <div class="tags">
+                <span class="tag">狗屎一坨</span>
+                <span class="tag">大粪之作</span>
+            </div>
+        </div>
+    </a>
+</div>
+
+</body>
+</html>

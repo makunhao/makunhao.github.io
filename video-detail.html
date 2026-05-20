@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频详情 - 闪烁十三</title>
+    <style>
+        :root {
+            --bg: #fcfaf7; --bg-card: #ffffff; --text: #1e1b2e; --text-muted: #6b6778;
+            --border: #e8e3dc; --accent: #4f46e5; --accent-light: #eef2ff;
+            --radius: 12px; --radius-sm: 8px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04); --shadow-md: 0 4px 16px rgba(0,0,0,0.08); --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+            --font: "PingFang SC","Microsoft YaHei","Helvetica Neue",-apple-system,BlinkMacSystemFont,sans-serif;
+        }
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        body{
+            background:var(--bg);
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='12'%3E%3Ccircle cx='2' cy='6' r='2.5' fill='%234f46e5' opacity='.07'/%3E%3Ccircle cx='22' cy='6' r='2.5' fill='%234f46e5' opacity='.07'/%3E%3Ccircle cx='42' cy='6' r='2.5' fill='%234f46e5' opacity='.07'/%3E%3Ccircle cx='62' cy='6' r='2.5' fill='%234f46e5' opacity='.07'/%3E%3C/svg%3E"),radial-gradient(circle at 20% 10%,rgba(79,70,229,0.03) 0%,transparent 50%),radial-gradient(circle at 80% 30%,rgba(6,182,212,0.04) 0%,transparent 50%);
+            color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.6;min-height:100vh;
+        }
+        a{color:inherit;text-decoration:none}
+        .top-bar{height:3px;background:linear-gradient(90deg,#4f46e5,#06b6d4,#f59e0b)}
+        nav{max-width:1120px;margin:0 auto;padding:24px 28px 0;display:flex;align-items:center;justify-content:space-between}
+        .brand{font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px}
+        .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(79,70,229,0.5)}
+        .nav-links{display:flex;gap:4px;background:var(--bg-card);border:1px solid var(--border);border-radius:100px;padding:4px;box-shadow:var(--shadow-sm)}
+        .nav-links a{padding:7px 18px;border-radius:100px;font-size:14px;font-weight:500;color:var(--text-muted);transition:all .2s ease}
+        .nav-links a:hover{color:var(--text)}
+        .nav-links a.on{color:#fff;background:var(--accent);box-shadow:0 2px 8px rgba(79,70,229,0.3)}
+
+        .main{max-width:1120px;margin:0 auto;padding:28px 28px 80px}
+        .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted);margin-bottom:24px;transition:color .15s}
+        .back-link:hover{color:var(--accent)}
+
+        /* 双栏布局 */
+        .detail-layout{display:flex;gap:28px;align-items:flex-start}
+        .detail-main{flex:1;min-width:0}
+
+        /* 视频播放区 */
+        .player-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:28px}
+        .player-card .img-wrap{position:relative;overflow:hidden;aspect-ratio:16/9;background:#1e1b2e;display:flex;align-items:center;justify-content:center}
+        .player-card .img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+        .player-card .img-wrap .play-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.2);display:flex;align-items:center;justify-content:center;transition:background .3s ease}
+        .player-card .img-wrap .play-btn{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,0.9);display:flex;align-items:center;justify-content:center;transition:transform .3s ease;box-shadow:0 4px 24px rgba(0,0,0,0.3)}
+        .player-card:hover .play-overlay{background:rgba(0,0,0,0.35)}
+        .player-card:hover .play-btn{transform:scale(1.1)}
+        .play-btn::after{content:'';width:0;height:0;border-left:20px solid var(--accent);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:4px}
+
+        .player-body{padding:28px 32px}
+        .player-body .badge{display:inline-block;padding:5px 16px;border-radius:100px;font-size:12px;font-weight:600;background:var(--accent-light);color:var(--accent);margin-bottom:12px;letter-spacing:0.5px}
+        .player-body h1{font-size:26px;font-weight:800;letter-spacing:-1px;margin-bottom:8px;line-height:1.3}
+        .player-body .stats-row{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);margin-bottom:16px}
+        .player-body .stats-row span{display:flex;align-items:center;gap:5px}
+        .player-body .desc-text{font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:20px}
+        .player-body .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+        .player-body .tag-row .t{font-size:12px;padding:4px 14px;border-radius:100px;font-weight:500;background:#f5f5f4;color:var(--text-muted)}
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:100px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .25s ease;border:none;text-decoration:none}
+        .btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 16px rgba(79,70,229,0.25)}
+        .btn-primary:hover{background:#4338ca;transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,70,229,0.35)}
+        .btn-ghost{background:var(--bg-card);color:var(--text);border:1px solid var(--border)}
+        .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+        /* 侧边栏 */
+        .sidebar{flex:0 0 260px;display:flex;flex-direction:column;gap:16px;position:sticky;top:24px}
+        .side-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
+        .side-card h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+        .side-card .stat-row{display:flex;justify-content:space-between;padding:6px 0;font-size:13px}
+        .side-card .stat-row .lbl{color:var(--text-muted)}
+        .side-card .stat-row .val{font-weight:600}
+        .side-card .mini-vid{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5f4;font-size:12px;transition:color .15s}
+        .side-card .mini-vid:last-child{border-bottom:none}
+        .side-card .mini-vid:hover{color:var(--accent)}
+        .side-card .mini-vid .thumb{width:70px;height:40px;border-radius:4px;object-fit:cover;flex-shrink:0;background:#e8e4df}
+        .side-card .mini-vid .v-info{flex:1}
+        .side-card .mini-vid .v-title{font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .side-card .mini-vid .v-sub{font-size:11px;color:var(--text-muted);margin-top:2px}
+
+        /* 底部相关视频 */
+        .section-title{font-size:18px;font-weight:700;margin:0 0 16px;letter-spacing:-0.5px}
+        .related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+        .rel-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .3s ease;box-shadow:var(--shadow-sm)}
+        .rel-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#c4b5fd}
+        .rel-card .rel-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#e8e4df}
+        .rel-card .rel-body{padding:12px 14px}
+        .rel-card .rel-title{font-size:13px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+        @media(max-width:900px){
+            .detail-layout{flex-direction:column}
+            .sidebar{flex:0 0 auto;position:static;flex-direction:row;flex-wrap:wrap;gap:12px}
+            .side-card{flex:1 1 200px}
+            .related-grid{grid-template-columns:repeat(3,1fr)}
+        }
+        @media(max-width:768px){
+            nav{padding:16px 16px 0;flex-direction:column;gap:14px}
+            .nav-links a{padding:6px 14px;font-size:13px}
+            .main{padding:24px 16px 60px}
+            .player-body{padding:20px}
+            .player-body h1{font-size:20px}
+            .sidebar{flex-direction:column}
+            .side-card{flex:0 0 auto}
+            .related-grid{grid-template-columns:repeat(2,1fr)}
+        }
+        @media(max-width:480px){
+            .nav-links a{padding:5px 10px;font-size:12px}
+            .related-grid{grid-template-columns:1fr 1fr;gap:8px}
+        }
+    </style>
+</head>
+<body>
+<div class="top-bar"></div>
+<nav>
+    <a href="index.html" class="brand"><span class="dot"></span>闪烁十三</a>
+    <div class="nav-links">
+        <a href="index.html" class="on">视频</a>
+        <a href="gal.html">旮旯game</a>
+        <a href="xiaoshuo.html">小说</a>
+        <a href="jilao.html">喵喵屋</a>
+        <a href="ctf.html">CTF</a>
+    </div>
+</nav>
+
+<div class="main">
+    <a href="index.html" class="back-link">← 返回视频列表</a>
+    <div class="detail-layout">
+        <!-- 左侧主内容 -->
+        <div class="detail-main">
+            <div class="player-card">
+                <div class="img-wrap">
+                    <img id="heroImg" src="" alt="">
+                    <a class="play-overlay" id="playLink" href="#" target="_blank">
+                        <div class="play-btn"></div>
+                    </a>
+                </div>
+                <div class="player-body">
+                    <span class="badge" id="detailBadge">视频</span>
+                    <h1 id="detailTitle"></h1>
+                    <div class="stats-row">
+                        <span>🎬 <span id="detailCat">游戏剪辑</span></span>
+                        <span>📅 2025年</span>
+                        <span>👁 播放量未知</span>
+                    </div>
+                    <p class="desc-text" id="detailDesc"></p>
+                    <div class="tag-row"><span class="t" id="tag1"></span><span class="t" id="tag2"></span><span class="t">剪辑</span></div>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap">
+                        <a class="btn btn-primary" id="watchBtn" href="#" target="_blank">▶ 在 Bilibili 观看</a>
+                        <a href="index.html" class="btn btn-ghost">← 返回列表</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 相关视频 -->
+            <div class="section-title">更多推荐</div>
+            <div class="related-grid" id="relatedGrid"></div>
+        </div>
+
+        <!-- 右侧边栏 -->
+        <div class="sidebar">
+            <div class="side-card">
+                <h4>📹 视频信息</h4>
+                <div class="stat-row"><span class="lbl">分类</span><span class="val" id="sideCat"></span></div>
+                <div class="stat-row"><span class="lbl">来源</span><span class="val">Bilibili</span></div>
+                <div class="stat-row"><span class="lbl">类型</span><span class="val">游戏混剪</span></div>
+                <div class="stat-row"><span class="lbl">分辨率</span><span class="val">1080P</span></div>
+            </div>
+
+            <div class="side-card">
+                <h4>🔥 热门推荐</h4>
+                <div id="hotVids"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function(){
+    function thumbSrc(id){var m={game1:'10',game2:'9',game3:'8',game4:'7',game5:'6',game6:'66',game7:'5',game8:'4',game9:'3',game10:'2',game11:'1',game12:'11'};return 'tupian/'+(m[id]||'10')+'.webp';}
+
+    var videos={
+        game1:{title:"歌可能会走调，但哥绝对不会走掉",cat:"游戏剪辑",desc:"游戏高光时刻混剪，配合超燃BGM，每一帧都是名场面。从FPS到MOBA，从RPG到ACT，全类型游戏名场面大集合，节奏紧凑，燃到爆炸！",url:"https://www.bilibili.com/video/BV1gc411K7W9/?spm_id_from=333.1387.favlist.content.click&vd_source=19a5de774372b97019c90ca6a8160478",tags:["高光时刻","燃向"]},
+        game2:{title:"当2019暴雪嘉年华CG上出现源氏的时候……全场沸腾了！",cat:"游戏剪辑",desc:"暴雪嘉年华经典时刻回顾。源氏CG登场引爆全场的瞬间，台下山呼海啸般的欢呼声至今让人记忆犹新。重温那些让我们热泪盈眶的游戏名场面。",url:"https://www.bilibili.com/video/BV19E411q74X/?spm_id_from=333.1387.favlist.content.click&vd_source=19a5de774372b97019c90ca6a8160478",tags:["暴雪","名场面"]},
+        game3:{title:"神仙打架！独立游戏年表大混剪！",cat:"游戏剪辑",desc:"年度独立游戏大赏混剪。Hades、Celeste、Hollow Knight、Stardew Valley……每款都是精品，节奏感拉满，致敬独立游戏精神！",url:"https://www.bilibili.com/video/BV1DW4y187ps/?spm_id_from=333.1387.favlist.content.click&vd_source=19a5de774372b97019c90ca6a8160478",tags:["独立游戏","混剪"]},
+        game4:{title:"游戏剪辑合集 #4",cat:"游戏剪辑",desc:"精彩游戏片段合集，热血与感动并存。收录了多款经典游戏的精华操作与剧情片段，从枪林弹雨到剑影刀光，总有一款击中你。",url:"",tags:["合集","高能"]},
+        game5:{title:"游戏剪辑合集 #5",cat:"游戏剪辑",desc:"精彩游戏片段合集，高能操作不容错过。精心挑选的游戏锦集，每个片段都经过反复打磨，配合恰到好处的BGM，带来极致视听享受。",url:"",tags:["操作","锦集"]},
+        game6:{title:"游戏剪辑合集 #6",cat:"游戏剪辑",desc:"精彩游戏片段合集，每一刀都是艺术。将游戏中的战斗美学发挥到极致，节奏与画面的完美结合。",url:"",tags:["战斗","艺术"]},
+        game7:{title:"游戏剪辑合集 #7",cat:"游戏剪辑",desc:"精彩游戏片段合集，极限操作大赏。那些让人惊掉下巴的神仙操作，在这一刻全部集结。",url:"",tags:["极限","操作"]},
+        game8:{title:"游戏剪辑合集 #8",cat:"游戏剪辑",desc:"精彩游戏片段合集，游戏史上的经典瞬间。那些刻在DNA里的画面，每次看到都会起一身鸡皮疙瘩。",url:"",tags:["经典","回忆"]},
+        game9:{title:"游戏剪辑合集 #9",cat:"游戏剪辑",desc:"精彩游戏片段合集，重温那些让我们热血沸腾的画面。从经典到现代，跨越数十年的游戏记忆。",url:"",tags:["重温","热血"]},
+        game10:{title:"游戏剪辑合集 #10",cat:"游戏剪辑",desc:"精彩游戏片段合集，每一帧都是壁纸。高画质游戏美学大赏，视觉盛宴。",url:"",tags:["画质","美学"]},
+        game11:{title:"游戏剪辑合集 #11",cat:"游戏剪辑",desc:"精彩游戏片段合集，游戏与音乐的完美结合。当游戏的画面遇上契合的旋律，魔法就发生了。",url:"",tags:["音乐","节奏"]},
+        game12:{title:"游戏剪辑合集 #12",cat:"游戏剪辑",desc:"精彩游戏片段合集，为游戏而生，为热爱而剪。献给所有热爱游戏的玩家们。",url:"",tags:["游戏","致敬"]},
+        anime1:{title:"动漫剪辑 #1",cat:"动漫剪辑",desc:"精选动漫片段，每一刀都是名场面。从热血战斗到温馨日常，从催泪名场面到搞笑桥段，动漫带给我们的感动都在这里。",url:"",tags:["动漫","名场面"]},
+        anime2:{title:"动漫剪辑 #2",cat:"动漫剪辑",desc:"精选动漫片段，燃向混剪。当热血的BGM遇上激动人心的战斗画面，肾上腺素拉满！",url:"",tags:["燃向","战斗"]},
+        anime3:{title:"动漫剪辑 #3",cat:"动漫剪辑",desc:"精选动漫片段，感动瞬间。那些让我们热泪盈眶的画面，那些触动灵魂的台词，在这一刻重新呈现。",url:"",tags:["催泪","感动"]},
+        anime4:{title:"动漫剪辑 #4",cat:"动漫剪辑",desc:"高帧率丝滑体验。补帧+调色后的动漫画面，丝般顺滑的视觉享受。",url:"",tags:["高帧率","丝滑"]},
+        anime5:{title:"动漫剪辑 #5",cat:"动漫剪辑",desc:"AMV向精选作品。音乐与动画的完美融合，每一帧都踩在节拍上。",url:"",tags:["AMV","音乐"]},
+        anime6:{title:"动漫剪辑 #6",cat:"动漫剪辑",desc:"剧情向深度剪辑。不只是画面的堆砌，更是故事的重新演绎与深度解读。",url:"",tags:["剧情","深度"]},
+        anime7:{title:"动漫剪辑 #7",cat:"动漫剪辑",desc:"情感向短剪。捕捉动漫中最细腻的情感瞬间，用镜头语言讲述爱与成长。",url:"",tags:["情感","细腻"]},
+        anime8:{title:"动漫剪辑 #8",cat:"动漫剪辑",desc:"年度动漫回顾。回顾过去一年中动漫界的精彩瞬间，你最爱的作品上榜了吗？",url:"",tags:["年度","回顾"]},
+        anime9:{title:"动漫剪辑 #9",cat:"动漫剪辑",desc:"二次元狂欢。汇聚各类动漫风格的大杂烩，总有你的心头好。",url:"",tags:["二次元","狂欢"]}
+    };
+
+    var hash=window.location.hash.replace('#','');
+    var data=videos[hash]||videos.game1;
+
+    document.getElementById('heroImg').src=thumbSrc(hash)+'?v='+hash;
+    document.getElementById('detailTitle').textContent=data.title;
+    document.getElementById('detailBadge').textContent=data.cat;
+    document.getElementById('detailCat').textContent=data.cat;
+    document.getElementById('detailDesc').textContent=data.desc;
+    document.getElementById('sideCat').textContent=data.cat;
+    document.getElementById('tag1').textContent=data.tags[0];
+    document.getElementById('tag2').textContent=data.tags[1];
+
+    if(data.url){
+        document.getElementById('watchBtn').href=data.url;
+        document.getElementById('playLink').href=data.url;
+    } else {
+        document.getElementById('watchBtn').style.opacity='0.5';
+        document.getElementById('watchBtn').style.pointerEvents='none';
+        document.getElementById('watchBtn').textContent='暂未上传';
+        document.getElementById('playLink').style.pointerEvents='none';
+    }
+
+    // 侧边栏热门推荐
+    var hot=[videos.game1,videos.game2,videos.game3];
+    var hotHtml='';
+    hot.forEach(function(v){
+        hotHtml+='<div class="mini-vid"><div class="thumb" style="background:#e8e4df"></div><div class="v-info"><div class="v-title">'+v.title+'</div><div class="v-sub">'+v.cat+'</div></div></div>';
+    });
+    document.getElementById('hotVids').innerHTML=hotHtml;
+
+    // 底部相关推荐
+    var others=[];
+    for(var k in videos){if(k!==hash)others.push({id:k,data:videos[k]});}
+    others=others.slice(0,4);
+    var relHtml='';
+    others.forEach(function(o){
+        relHtml+='<a class="rel-card" href="video-detail.html#'+o.id+'"><img class="rel-img" src="'+thumbSrc(o.id)+'" loading="lazy"><div class="rel-body"><div class="rel-title">'+o.data.title+'</div></div></a>';
+    });
+    document.getElementById('relatedGrid').innerHTML=relHtml;
+})();
+</script>
+</body>
+</html>
