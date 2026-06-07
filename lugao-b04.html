@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鹿高B04回忆录 - 闪烁十三</title>
+    <style>
+        :root {
+            --bg:#fcfaf7;--bg-card:#ffffff;--text:#1e1b2e;--text-muted:#6b6778;
+            --border:#e8e3dc;--accent:#7c3aed;--accent-light:#f5f3ff;
+            --radius:12px;--radius-sm:8px;
+            --shadow-sm:0 1px 2px rgba(0,0,0,0.04);--shadow-md:0 4px 16px rgba(0,0,0,0.08);
+            --font:"PingFang SC","Microsoft YaHei","Helvetica Neue",-apple-system,BlinkMacSystemFont,sans-serif;
+        }
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        body{background:var(--bg);background-image:radial-gradient(circle at 50% 0%,rgba(124,58,237,0.04) 0%,transparent 50%);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.8;min-height:100vh}
+        a{color:inherit;text-decoration:none}
+        .top-bar{height:3px;background:linear-gradient(90deg,#7c3aed,#a78bfa,#c4b5fd)}
+        nav{max-width:1120px;margin:0 auto;padding:24px 28px 0;display:flex;align-items:center;justify-content:space-between}
+        .brand{font-size:20px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px}
+        .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(124,58,237,0.5)}
+        .nav-links{display:flex;gap:4px;background:var(--bg-card);border:1px solid var(--border);border-radius:100px;padding:4px;box-shadow:var(--shadow-sm);flex-wrap:wrap;justify-content:center}
+        .nav-links a{padding:7px 18px;border-radius:100px;font-size:14px;font-weight:500;color:var(--text-muted);transition:all .2s ease}
+        .nav-links a:hover{color:var(--text)}
+        .nav-links a.on{color:#fff;background:var(--accent);box-shadow:0 2px 8px rgba(124,58,237,0.3)}
+        .main{max-width:980px;margin:0 auto;padding:28px 28px 80px}
+        .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted);margin-bottom:24px;transition:color .15s}
+        .back-link:hover{color:var(--accent)}
+        .detail-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+        .accent-bar{height:5px;background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+        .detail-body{padding:36px}
+        .badge{display:inline-block;padding:5px 16px;border-radius:100px;font-size:12px;font-weight:600;background:#f5f3ff;color:var(--accent);margin-bottom:14px;letter-spacing:0.5px}
+        h1{font-size:34px;font-weight:800;letter-spacing:-1px;margin-bottom:8px;line-height:1.2}
+        .subtitle{font-size:15px;color:var(--text-muted);margin-bottom:18px}
+        .meta-row{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 24px}
+        .meta-row span{font-size:13px;color:var(--text-muted);background:#fafaf9;border:1px solid var(--border);border-radius:100px;padding:6px 14px}
+        .toc{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px;padding:18px;background:#fafaf9;border:1px solid var(--border);border-radius:var(--radius-sm)}
+        .toc a{font-size:13px;color:var(--accent);font-weight:600}
+        .memo-content p{font-size:15px;line-height:2;margin:0 0 16px;white-space:pre-wrap}
+        .memo-content h2{font-size:22px;margin:36px 0 18px;padding:14px 18px;border-radius:var(--radius-sm);background:var(--accent-light);color:var(--accent);border-left:4px solid var(--accent)}
+        .topic-section:first-child h2{margin-top:8px}
+        .memo-list{padding-left:18px;border-left:3px solid #c4b5fd;color:#3f3a52;background:#fafaf9;border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding-top:8px;padding-bottom:8px}
+        .memo-figure{margin:24px 0;text-align:center}
+        .memo-figure img{max-width:100%;height:auto;border-radius:var(--radius-sm);box-shadow:var(--shadow-md);border:1px solid var(--border)}
+        .memo-figure figcaption{font-size:12px;color:var(--text-muted);margin-top:8px}
+        .table-wrap{overflow-x:auto;margin:22px 0}
+        table{width:100%;border-collapse:collapse;background:#fff}
+        td,th{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+        @media(max-width:768px){nav{padding:16px 16px 0;flex-direction:column;gap:14px}.nav-links a{padding:6px 12px;font-size:13px}.main{padding:24px 16px 60px}.detail-body{padding:24px 20px}h1{font-size:26px}.memo-content h2{font-size:19px}}
+        @media(max-width:480px){.nav-links a{padding:5px 10px;font-size:12px}}
+    </style>
+</head>
+<body>
+<div class="top-bar"></div>
+<nav>
+    <a href="index.html" class="brand"><span class="dot"></span>闪烁十三</a>
+    <div class="nav-links">
+        <a href="index.html">视频</a>
+        <a href="gal.html">旮旯game</a>
+        <a href="xiaoshuo.html">小说</a>
+        <a href="lugao-b04.html" class="on">回忆录</a>
+        <a href="jilao.html">喵喵屋</a>
+        <a href="ctf.html">CTF</a>
+    </div>
+</nav>
+
+<div class="main">
+    <a href="index.html" class="back-link">← 返回首页</a>
+    <article class="detail-card">
+        <div class="accent-bar"></div>
+        <div class="detail-body">
+            <span class="badge">同学回忆</span>
+            <h1>鹿高B04回忆录</h1>
+            <p class="subtitle">从 Word 文档提取整理的回忆录页面，保留原文顺序与图片内容。</p>
+            <div class="meta-row">
+                <span>5 个话题</span>
+                <span>110 段文字</span>
+                <span>22 张图片</span>
+                <span>1 个表格</span>
+            </div>
+            <div class="toc"><a href="#topic-1">话题 1</a><a href="#topic-2">话题 2</a><a href="#topic-3">话题 3</a><a href="#topic-4">话题 4</a><a href="#topic-5">话题 5</a></div>
+            <div class="memo-content">
+<p>鹿高B04回忆录</p>
+<p>hello👋各位好久不见</p>
+<p>距离高考已经过去四个月了，你的大学生活过的好吗？这是一个专属于21级B04班的回忆录，大家有什么想对朋友或者老师说的都可以写在这里（或者手机里面还有高中校园生活的照片都可以贴出来～）</p>
+<p>希望大家多多转发参与～一起回忆最好的我们</p>
+<p>注意⚠️</p>
+<p class="memo-list">1.禁止恶搞（请文明用语）</p>
+<p class="memo-list">2.回答记得要标序号，不然顺序会乱的</p>
+<section class="topic-section" id="topic-1"><h2>话题一：你最难忘的老师是谁</h2></section>
+<p class="memo-list">普朗可比克：老头老头我现在物理要学疯了谁能找个帅哥来救救我🙏🙏最好是185的</p>
+<p>（回复：158的可以不？）（158的滚，185的来</p>
+<p class="memo-list">2.七七四十九：我爱我们的数学老师😭😭我好怀念小雪给我们讲课的日子，现在上数学分析好难，老师讲的好抽象。还想让帆哥给我们上英语课，还想跟帆哥背单词😭😭我补药上听不懂的俄语课🥹</p>
+<p class="memo-list">3.deepmemory：我不想早八天天英语课。。。ZF能不能闪现过来教我。怀念…………🥺🥺我不要学数学专业啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊</p>
+<p class="memo-list">4.狐言:早知道高三就不天天睡了，现在上课睡不了觉了，还有，龙族怪好看的😜</p>
+<p>呃，英语有点致命，目前我专业测试好几次我都是倒数第一了😎周老师救救我🆘</p>
+<p class="memo-list">5..:忘记好好学英语了😭，现在英语课全英啥都听不懂，帆哥保佑我</p>
+<p class="memo-list">6.HYOUH:好想汤老师啊，温温柔柔的老师才是真爱；还有周帆，高中的学案简直太有用了啊啊啊；为什么计算机专业大二要学物理，果然最后物理才是王道吗，我亲爱的老头你能回答我吗😭😭😭；大学数学老师真的好摆啊，想念小雪了😭</p>
+<p class="memo-list">7.ONESAIL：早知道当初就不费劲学物理了，到最后还是没起色🌚老头的课很好，是我不争气💔想念没有课件随口就来的英语课！！！！！！！！！！！！！Miss 帆哥💪✊✊✊想念小雪老师带我们的时候的数学巅峰🥲现在的高数真的是伤不起伤不起真的伤不起真的伤不起🥹</p>
+<p class="memo-list">8.饺子国王：可以可以每次早八都是英语🥲现在英语已经成为我最轻松的课了（听懂的都哭了😭）</p>
+<p class="memo-list">9.还没开始学专业课第1本已经结束了😭，下周就考😭，真的想回高中歇两天！</p>
+<p>英语课只能听懂30% zf我好想你啊啊啊谁来救救我 我补药做全英报告啊 大学为什么每天都有开不完的会做不完的ppt 还有死人高数 随堂测验我cccccnm</p>
+<p>10:英语全英听不懂啊，想念帆哥，还有大一英语老师好凶啊😭😭，好可怕，想念肖老师放的电影，第二十条还没看完（回复：支持）👊👊大学天天做不完的任务还要写报告👊👊👊</p>
+<p class="memo-list">11.高数老师可不可以像小雪一样耐心教我数学😇😇（不考高数哈，嘻嘻是世界上最幸福的大学生好吧）</p>
+<p class="memo-list">12.吃掉乒乓怪：想你们了好不好😭😭😭（好）</p>
+<p class="memo-list">13.课本学了60多页下周要考试，一点也不会啊，物理，数学是真听不懂😭</p>
+<p class="memo-list">14.恨自己高三才来到四班，在四班真的开心</p>
+<p class="memo-list">15.到现在我还在用zf教的方法背单词！zf快来教我😭😭（普朗可比克：我也是！！！！！帆帆周严选方法，就是好用！！！！</p>
+<p class="memo-list">16.zkj到此一游。四班四班，平平安安，福如东海，寿比南山。</p>
+<section class="topic-section" id="topic-2"><h2>话题二：你最难忘的是哪件事情？</h2></section>
+<p class="memo-list">1.操场刻薄四人组，每天下午放学就是一整天最开心的时候</p>
+<p>（回复：小姐姐别刀我好不好，让我回高中几天）</p>
+<p>(回复:真的要哭了，再也回不到那个每天蛐蛐人的时候了（小姐姐还是这么刻薄）)</p>
+<p class="memo-list">百日誓师上去发言（还穿着T恤）😏</p>
+<p>石心十人电梯惊魂一小时</p>
+<p class="memo-list">百日誓师冲上去找帆哥 感觉自己老勇敢了</p>
+<p class="memo-list">4.洗刷日偷偷和🥚🐶🐮🍐溜出去玩~~~~~，有一次还在门口遇到神似ZF的人！！！（回复：哈哈哈哈哈哈哈🫰🫰🫰）（回复:还好我足够勇敢，迈出了第一步😖）</p>
+<p class="memo-list">5.疯癫6人帮 嘻嘻哈哈！！！！（回复:🥺🥺）</p>
+<p class="memo-list">跟帆帆哥斗智斗勇👻👻👻</p>
+<p class="memo-list">24年第一场雪的时候，那天晚上广播放了初雪❄️🥹，然后和友友们一起下楼打雪仗</p>
+<p>(回复:我前几天还在和舍友分享当时的场景，先是初雪后是鬼怪，想想还是好幸福啊)</p>
+<p class="memo-list">体检出去买东西吃哈哈哈</p>
+<p class="memo-list">洗刷日四人帮操场蛐蛐人，天天研究某人的小粉到底是谁</p>
+<p>(回复：毕业了也不知道小粉到底是谁）</p>
+<p>（回复:然后最后将错就错了是吧哈哈哈哈哈哈哈哈哈）</p>
+<p class="memo-list">考试不复习去看异兽迷城（回复：点了哈哈哈哈哈 更适合B4宝宝体质的📚）（回复:想和你坐一块看👀（回复：我还跟你抢书好不好）（好👌🏻，坐车来找我。））</p>
+<p class="memo-list">考试不复习，去看龙族（回复：我知道是你们，🐖，雪子，大傻春请实名说话）</p>
+<p class="memo-list">电梯惊魂。</p>
+<p class="memo-list">普朗可比克：那个落坨翔子是谁来着@zyj</p>
+<p class="memo-list">普朗可比克：当时百日誓师坐在第一排，前面是帆哥，帆哥揉脸呢，身边几个大聪明说他是不是哭了，我扭头去看他，她们撺掇我去送纸，我就傻不愣登的去送纸，我永远忘不了帆帆周那疑惑的表情😤😤（回复：哈哈哈哈哈哈哈哈哈哈哈哈哈）（回复:当时真的以为他哭了，谁知道他困了🌚🌚🌚🌚🌚🌚）</p>
+<p class="memo-list">13.最激动的还是生日那天，朋友给我整的蛋糕啊，用了两个学校的面包啊，加上三根牙签点燃，有一种成为老祖的感觉，感觉被上坟了，不过还是挺感动的（什么上坟啊thr上大号说话。。）</p>
+<p class="memo-list">14.吃掉乒乓怪：想到了小粉了呵呵哒，我的小粉消失了(给你学个小紫运球帅你一脸好不好)</p>
+<p>（回复：呃..谁知道球哪来的😁😁）</p>
+<p class="memo-list">15.永远不会忘记🍐送我的王八，虽然它永远留在了那个夏天。ss超爱的.。（它小时候我还抱过它的好不好，能不能让我炖汤喝）（现在只能做成龟苓膏了）（李梦慧大美女：我服了哈，你还为了照顾我的情绪没跟我说🙏🙏🙏</p>
+<p class="memo-list">16.想念高二疫情封校准备回家的最后一天，周帆坐在上面，我们在下面想干啥干啥，那是我高中最开心的一天（π_π）</p>
+<p class="memo-list">17.又是对电梯阴影的一天。</p>
+<section class="topic-section" id="topic-3"><h2>话题三：有没有想对谁说哪些话？</h2></section>
+<p class="memo-list">这个吗？感谢遇见你们，尤其是旧，雪子，llk，md，王笑，小拉，河南最深情，斜阳，左某，小朱，石，milk，素质哥，柯里昂，NTR……呃，还有，原，启！</p>
+<p class="memo-list">🍐🥚🐑🐶📚🐮我们都要在各自看！不见的地方闪闪发光！！！！！（一定一定</p>
+<p class="memo-list">能不能都转来我学校现在蛐蛐人都没人蛐蛐</p>
+<p class="memo-list">4.你们快点发图片啊，我要偷图呢！！</p>
+<p class="memo-list">5.服了，你们知道边看这个文档边流泪是啥感觉吗🥹</p>
+<p class="memo-list">6.友友们你们可不可以变成小挂件挂我在我书包上，我们一起去上课，好不好？（可以可以🥹</p>
+<p class="memo-list">7.吃掉乒乓怪：yyx我要给你表白🌚🌚🌚</p>
+<p>（回复：哇塞哇塞，我接受了）（怎么不跟我表白👁🫦👁）</p>
+<p>ok我要表白ss（不处，懂？）</p>
+<p class="memo-list">8.同学们你们心理课写的愿望还在我这_(:τ」∠)_，你们还要吗？（有实现的吗）（我嘞个🥺🥺）(不敢想象）</p>
+<p class="memo-list">9.饺子国王：wjj简直是世界上最好的文件夹</p>
+<p class="memo-list">10.上大学天天上课也是怕窗户过人，总想起来趴在窗户上看的帆哥</p>
+<p class="memo-list">11.还想和你们一起玩狼人杀！！！！！</p>
+<p class="memo-list">12.四班四班，平平安安，福如东海，寿比南山！！！！！</p>
+<p class="memo-list">13.只希望下次发消息不是拼多多或是投票。</p>
+<p class="memo-list">14.会有同学聚会吗？</p>
+<section class="topic-section" id="topic-4"><h2>话题四：有什么发生在大学的事情想和大家分享？</h2></section>
+<p class="memo-list">deepmemory：你们懂大学还上早晚自习早操的痛吗🥺🥺（回复：我懂！！！）（为什么我在大学5.50起床😰）</p>
+<p class="memo-list">给大家说，我们外教长得特别像咱们班的zyj，虽然听不懂，但从来不会犯😅</p>
+<p class="memo-list">3.为啥上大学还困啊啊啊啊</p>
+<p class="memo-list">4.我觉得上了大学之后，遇见的很多人都很像你们。碎了。回复：我也是，好熟悉</p>
+<p class="memo-list">5.等等，上面那个2号，你说的谁😏</p>
+<p class="memo-list">6.为啥早八比咱们之前早五还痛苦！为啥都11月了还能30度！高数线代英语能不能消失！</p>
+<p class="memo-list">7.上了大学感觉瓜更多了，每天看表白墙吃瓜是最快乐的（回复:身边的人都是卧龙凤雏！！！）</p>
+<p class="memo-list">8.不想上到9点的晚自习！！！！！！！</p>
+<p class="memo-list">9.为什么白天没课的时候不能回宿舍😭😭😭</p>
+<p class="memo-list">10.吃不惯食堂的饭（想念三楼的拉面）</p>
+<p class="memo-list">11.10号我不信比一高的难吃（回复：呃...确实比一高的好吃😋）</p>
+<p>12，早八根本起不来，高中五点半怎么起来的？</p>
+<p class="memo-list">13.感觉心里面空唠唠的🥹🥹</p>
+<p class="memo-list">14.回不去了，时间匆匆，我们开始了新的篇章，但我们所能感受到的只是未来而不会是过去了</p>
+<p class="memo-list">15.我不要早六直接起床2公里</p>
+<p class="memo-list">16.工程图老师叫王清云，让我想起了个不太好的人😥</p>
+<p class="memo-list">17.谁懂在宿舍和所有人没有共同话题，也没人懂你抽象的感觉，还会天天说不理解那些想念高中朋友的人😭😭（李梦慧大美女回复：我靠，他们都说我口音重，玩抽象也听不懂，让我再用普通话解释一遍🥹🥹谁懂啊啊啊啊啊啊啊啊我要尴尬哭了（感觉更惨，抱抱🤗🤗)）</p>
+<p>（回复：我觉得鹿邑话没口音啊🤔）</p>
+<p class="memo-list">18.看这个文档又两节专业课没听谁来给我补补课</p>
+<p>（回复：学的啥）</p>
+<p>（回复：临床）</p>
+<p>（回复：不会要解剖吧）</p>
+<div class="table-wrap"><table><tr><td>（已经解剖可爱的小牛蛙了，等我成庸医大家都来找我治病）</td><td></td></tr></table></div>
+<p class="memo-list">19.大学真的没想象的好！！！（赞同！！！）</p>
+<p class="memo-list">20.为了一点点学分，六点半起床迎着寒风校园跑，我碎了。。。</p>
+<p class="memo-list">21.写3000字论文就老实了，求放过</p>
+<p class="memo-list">22.谁懂六人寝，上课宿舍其他五个人坐一起，剩我一个人，坐在位置上真的想哭🥺🥺（普朗可比克：抱抱，我也是，不过我感觉自己一个人更舒服～）</p>
+<p>8</p>
+<section class="topic-section" id="topic-5"><h2>话题五：来来来，来点高中时期的照片和大家分享</h2></section>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-01.jpeg" alt="鹿高B04回忆录图片 1"><figcaption>图片 1</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-02.jpeg" alt="鹿高B04回忆录图片 2"><figcaption>图片 2</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-03.jpeg" alt="鹿高B04回忆录图片 3"><figcaption>图片 3</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-04.jpeg" alt="鹿高B04回忆录图片 4"><figcaption>图片 4</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-05.jpeg" alt="鹿高B04回忆录图片 5"><figcaption>图片 5</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-06.jpeg" alt="鹿高B04回忆录图片 6"><figcaption>图片 6</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-07.jpeg" alt="鹿高B04回忆录图片 7"><figcaption>图片 7</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-08.jpeg" alt="鹿高B04回忆录图片 8"><figcaption>图片 8</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-09.jpeg" alt="鹿高B04回忆录图片 9"><figcaption>图片 9</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-10.jpeg" alt="鹿高B04回忆录图片 10"><figcaption>图片 10</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-11.jpeg" alt="鹿高B04回忆录图片 11"><figcaption>图片 11</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-12.jpeg" alt="鹿高B04回忆录图片 12"><figcaption>图片 12</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-13.jpeg" alt="鹿高B04回忆录图片 13"><figcaption>图片 13</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-14.jpeg" alt="鹿高B04回忆录图片 14"><figcaption>图片 14</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-15.jpeg" alt="鹿高B04回忆录图片 15"><figcaption>图片 15</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-16.jpeg" alt="鹿高B04回忆录图片 16"><figcaption>图片 16</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-17.jpeg" alt="鹿高B04回忆录图片 17"><figcaption>图片 17</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-18.jpeg" alt="鹿高B04回忆录图片 18"><figcaption>图片 18</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-19.jpeg" alt="鹿高B04回忆录图片 19"><figcaption>图片 19</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-20.jpeg" alt="鹿高B04回忆录图片 20"><figcaption>图片 20</figcaption></figure>
+<p>来来来，来看ss的脚丫子</p>
+<p>（小姐姐有点过于刻薄了🤡）</p>
+<p>回复：那咋了嘿嘿😁</p>
+<p>我是yyx,wjj我要舔（？？？？？？让我们说中文）</p>
+<p>不是，加滤镜了吧，怎么这么白</p>
+<p>我是ss，我喜欢展示我的玉足（尤其是在图书楼的时候😝）珊珊我错了</p>
+<p>我是hyh，我喜欢考试抠脚</p>
+<p>诶？是ss在楼梯拐角摔了个四脚朝天吗@苏珊</p>
+<p>ss是谁不认识哈，咱班好像没这个人吧</p>
+<p>大声嘲笑哈哈哈哈哈哈哈哈哈</p>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-21.jpeg" alt="鹿高B04回忆录图片 21"><figcaption>图片 21</figcaption></figure>
+<figure class="memo-figure"><img src="tupian/lugao-b04/lugao-b04-22.png" alt="鹿高B04回忆录图片 22"><figcaption>图片 22</figcaption></figure>
+            </div>
+        </div>
+    </article>
+</div>
+</body>
+</html>
